@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>GPS Fleet Management | Shiva Enterprises</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- FONT AWESOME -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<!-- GOOGLE FONT -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:#020617;color:#fff}
+
+/* HEADER */
+header{
+background:rgba(27, 26, 26, 0.65);
+backdrop-filter:blur(10px);
+padding:8px 30px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+width:100%;
+position:relative;
+z-index:1000;
+}
+/* LOGO */
+.logo{display:flex;align-items:center;gap:10px}
+.logo img{height:35px;width:auto}
+.logo-text{font-size:20px;font-weight:700;color:#ffffff;letter-spacing:0.5px}
+
+nav ul{list-style:none;display:flex;gap:10px}
+nav a{color:#fff;text-decoration:none;font-size:15px;font-weight:500}
+.menu-toggle{display:none;font-size:22px;cursor:pointer}
+/* DROPDOWN */
+nav ul li{
+position:relative;
+}
+
+.dropdown i{
+font-size:12px;
+margin-left:6px;
+}
+
+/* FIRST SUBMENU */
+.submenu{
+position:absolute;
+top:100%;
+left:0;
+background:#020617;
+min-width:220px;
+list-style:none;
+padding:10px 0;
+display:none;
+border-radius:6px;
+z-index:10001;       /* IMPORTANT */
+}
+
+.submenu li a{
+display:block;
+padding:10px 20px;
+font-size:14px;
+}
+
+/* SHOW FIRST DROPDOWN */
+.dropdown:hover > .submenu{
+display:block;
+}
+
+/* SECOND LEVEL */
+.sub-dropdown{
+position:relative;
+}
+
+.submenu-right{
+position:absolute;
+top:0;
+left:100%;
+background:#020617;
+min-width:220px;
+list-style:none;
+padding:10px 0;
+display:none;
+border-radius:6px;
+z-index:10002;     
+}
+
+/* SHOW SECOND DROPDOWN */
+.sub-dropdown:hover > .submenu-right{
+display:block;
+}
+
+.submenu a:hover{
+background:#1e293b;
+}
+/* HERO */
+.hero{
+  margin-top:10px;
+  height: 50vh;
+  background:
+    linear-gradient(rgba(0,0,0,.3),rgba(0,0,0,.4)),
+    url("images/gps.jpg") center/cover no-repeat;
+  display:flex;
+  align-items:center;
+  padding:0 50px;
+}
+.hero h1{
+  font-size:48px;
+  font-weight:900;
+  margin-bottom:15px;
+}
+.hero p{
+  font-size:18px;
+  color:#cbd5e1;
+  max-width:680px;
+}
+
+/* SECTION */
+.container{
+  max-width:1150px;
+  margin:auto;
+  padding:70px 50px;
+}
+.section-title{
+  text-align:center;
+  font-size:32px;
+  font-weight:700;
+  margin-bottom:25px;
+}
+
+/* TWO COLUMN */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.two-col img{width:100%;border-radius:12px}
+
+/* FEATURES */
+.features{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:30px;
+}
+.card{
+  background:#111827;
+  padding:25px;
+  border-radius:10px;
+  transition:.3s;
+}
+.card:hover{transform:translateY(-6px);background:#1e293b}
+.card i{font-size:28px;color:#22c55e;margin-bottom:12px}
+.card h3{margin-bottom:10px;font-size:18px}
+.card p{font-size:14px;color:#cbd5e1}
+
+/* CTA */
+.cta{
+  background:#111827;
+  text-align:center;
+  padding:50px 20px;
+  border-radius:12px;
+}
+.cta a{
+  display:inline-block;
+  margin-top:15px;
+  background:#0d6efd;
+  color:#fff;
+  padding:12px 28px;
+  border-radius:8px;
+  text-decoration:none;
+  font-weight:600;
+}
+
+/* FOOTER */
+footer{
+  background:#000;
+  padding:55px 50px;
+  text-align:center;
+  color:#94a3b8;
+  font-size:14px;
+}
+footer a{color:#94a3b8;text-decoration:none;display:block;margin:6px 0;}
+/* LIVE CHAT */
+.chat-widget{
+position:fixed;
+bottom:90px;
+right:20px;
+width:300px;
+background:#0f172a;
+border-radius:10px;
+box-shadow:0 10px 30px rgba(0,0,0,0.4);
+overflow:hidden;
+z-index:3000;
+font-family:'Inter',sans-serif;
+}
+
+.chat-header{
+background:#0d6efd;
+padding:12px;
+font-weight:600;
+cursor:pointer;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.chat-body{
+height:250px;
+overflow-y:auto;
+padding:15px;
+display:none;
+flex-direction:column;
+gap:10px;
+}
+
+.chat-message{
+padding:10px 12px;
+border-radius:8px;
+font-size:14px;
+max-width:80%;
+}
+
+.bot{
+background:#1e293b;
+align-self:flex-start;
+}
+
+.user{
+background:#0d6efd;
+align-self:flex-end;
+}
+
+.chat-footer{
+display:none;
+padding:10px;
+background:#0b1220;
+display:flex;
+gap:5px;
+}
+
+.chat-footer input{
+flex:1;
+padding:8px;
+border:none;
+border-radius:6px;
+outline:none;
+}
+
+.chat-footer button{
+background:#0d6efd;
+border:none;
+color:#fff;
+padding:8px 12px;
+border-radius:6px;
+cursor:pointer;
+}
+
+/* WHATSAPP FLOAT */
+.whatsapp-float{
+position:fixed;
+bottom:20px;
+right:20px;
+background:#25D366;
+color:#fff;
+border-radius:50px;
+padding:14px 18px;
+display:flex;
+align-items:center;
+gap:10px;
+font-weight:600;
+font-size:15px;
+box-shadow:0 10px 25px rgba(0,0,0,0.3);
+z-index:2000;
+text-decoration:none;
+transition:0.3s;
+}
+.whatsapp-float i{font-size:24px}
+.whatsapp-float:hover{
+transform:translateY(-4px);
+box-shadow:0 14px 35px rgba(10, 9, 9, 0.4);
+}
+/* LIVE CHAT */
+.chat-widget{
+position:fixed;
+bottom:90px;
+right:20px;
+width:300px;
+background:#0f172a;
+border-radius:10px;
+box-shadow:0 10px 30px rgba(0,0,0,0.4);
+overflow:hidden;
+z-index:3000;
+font-family:'Inter',sans-serif;
+}
+
+.chat-header{
+background:#0d6efd;
+padding:12px;
+font-weight:600;
+cursor:pointer;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.chat-body{
+height:250px;
+overflow-y:auto;
+padding:15px;
+display:none;
+flex-direction:column;
+gap:10px;
+}
+
+.chat-message{
+padding:10px 12px;
+border-radius:8px;
+font-size:14px;
+max-width:80%;
+}
+
+.bot{
+background:#1e293b;
+align-self:flex-start;
+}
+
+.user{
+background:#0d6efd;
+align-self:flex-end;
+}
+
+.chat-footer{
+display:none;
+padding:10px;
+background:#0b1220;
+display:flex;
+gap:5px;
+}
+
+.chat-footer input{
+flex:1;
+padding:8px;
+border:none;
+border-radius:6px;
+outline:none;
+}
+
+.chat-footer button{
+background:#0d6efd;
+border:none;
+color:#fff;
+padding:8px 12px;
+border-radius:6px;
+cursor:pointer;
+}
+
+/* WHATSAPP FLOAT */
+.whatsapp-float{
+position:fixed;
+bottom:20px;
+right:20px;
+background:#25D366;
+color:#fff;
+border-radius:50px;
+padding:14px 18px;
+display:flex;
+align-items:center;
+gap:10px;
+font-weight:600;
+font-size:15px;
+box-shadow:0 10px 25px rgba(0,0,0,0.3);
+z-index:2000;
+text-decoration:none;
+transition:0.3s;
+}
+.whatsapp-float i{font-size:24px}
+.whatsapp-float:hover{
+transform:translateY(-4px);
+box-shadow:0 14px 35px rgba(10, 9, 9, 0.4);
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">
+  <img src="images/logo.png" alt="Shiva Enterprises Logo">
+  <span class="logo-text">Shiva Enterprises</span>
+</div>
+
+  <nav>
+<ul id="menu">
+<li><a href="index.html">Home</a></li>
+<li class="dropdown">
+<a href="index.html">Product & Solutions <i class="fa fa-chevron-down"></i></a>
+<ul class="submenu">
+<li class="sub-dropdown">
+<a href="#">Services <i class="fa fa-chevron-right"></i></a>
+<ul class="submenu-right">
+<li><a href="cctv.html">CCTV Surveillance</a></li>
+<li><a href="gpsfleet.html">GPS Fleet Management</a></li>
+<li><a href="taxiservice.html">Taxi Service</a></li>
+<li><a href="biometri.html">Biometric Attendance</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="about.html">About Us</a></li>
+<li><a href="contact.html">Contact</a></li>
+</ul>
+</nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <h1>GPS Fleet Management Solutions</h1>
+    <p>
+      Comprehensive GPS-based fleet and asset management system designed
+      to give you real-time tracking, analytics and operational control. 
+    </p>
+  </div>
+</section>
+
+<!-- INTRO -->
+<section class="container">
+  <div class="section-title">What Is GPS Fleet Management?</div>
+  <p style="text-align:center;color:#cbd5e1;max-width:900px;margin:auto">
+    GPS Fleet Management uses advanced telematics and location analytics
+    to track, optimize and manage every vehicle in your fleet — improving
+    efficiency, reducing costs, and enhancing safety across operations. 
+  </p>
+</section>
+
+<!-- WHY -->
+<section class="container two-col">
+  <div>
+    <h2 class="section-title" style="text-align:left">Why Choose Our Fleet Solutions?</h2>
+    <ul style="color:#d1d5db;line-height:1.9;">
+      <li>✔ Real-time vehicle tracking and live location visibility.</li>
+      <li>✔ Comprehensive logistics and supply chain analytics. </li>
+      <li>✔ Custom dashboards & automated reporting.</li>
+      <li>✔ Mobile and web monitoring for all key stakeholders.</li>
+    </ul>
+  </div>
+  <img src="images/revolt.jpeg" alt="Live GPS Tracking Visualization">
+</section>
+
+<!-- FEATURES -->
+<section class="container">
+  <div class="section-title">Core Fleet Features</div>
+  <div class="features">
+    <div class="card">
+      <i class="fa-solid fa-map-location-dot"></i>
+      <h3>Live Vehicle Tracking</h3>
+      <p>Monitor all fleet units in real time across web & mobile. </p>
+    </div>
+    <div class="card">
+      <i class="fa-solid fa-chart-line"></i>
+      <h3>Analytics & Reports</h3>
+      <p>Customized reports & KPI dashboards for operational decisions. </p>
+    </div>
+    <div class="card">
+      <i class="fa-solid fa-road"></i>
+      <h3>Route Optimization</h3>
+      <p>Smart routing to reduce fuel costs and delivery times. </p>
+    </div>
+    <div class="card">
+      <i class="fa-solid fa-bell"></i>
+      <h3>Alerts & Notifications</h3>
+      <p>Real-time alerts for geofencing, speeding, idling, and more. </p>
+    </div>
+  </div>
+</section>
+
+<!-- APPLICATIONS -->
+<section class="container two-col">
+  <img src="images/fleet.jpg" alt="Fleet Management">
+  <div>
+    <h2 class="section-title" style="text-align:left">Industry Applications</h2>
+    <ul style="color:#d1d5db;line-height:1.9;">
+      <li>✔ Logistics & cargo operations.</li>
+      <li>✔ Supply chain & distribution networks.</li>
+      <li>✔ Mining, heavy machinery & construction fleets. </li>
+      <li>✔ Public safety & emergency vehicles. </li>
+    </ul>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="container">
+  <div class="section-title">Key Benefits</div>
+  <ul style="color:#d1d5db;line-height:1.9;max-width:900px;margin:auto">
+    <li>✔ Reduce operating costs with data-driven insights. </li>
+    <li>✔ Improve driver performance & accountability. </li>
+    <li>✔ Optimize fuel consumption with smart routing. </li>
+    <li>✔ Higher visibility for better business decisions. </li>
+  </ul>
+</section>
+
+<!-- CTA -->
+<section class="container cta">
+  <h2>Want to Optimize Your Fleet?</h2>
+  <p style="color:#cbd5e1">
+    Contact our experts to explore how GPS fleet management can transform your business.
+  </p>
+  <a href="contact.html">Get Started</a>
+</section>
+<!-- LIVE CHAT BOX -->
+<div class="chat-widget">
+  <div class="chat-header" onclick="toggleChat()">
+    <i class="fa fa-comments"></i> Live Chat
+    <span class="chat-close">−</span>
+  </div>
+
+  <div class="chat-body" id="chatBody">
+    <div class="chat-message bot">
+      Hello 👋 Welcome to Shiva Enterprises!  
+      How can we help you?
+    </div>
+  </div>
+
+  <div class="chat-footer">
+    <input type="text" id="chatInput" placeholder="Type your message...">
+    <button onclick="sendMessage()">Send</button>
+  </div>
+</div>
+
+
+<script>
+function toggleMenu(){
+document.getElementById("menu").classList.toggle("show");
+}
+
+const els=document.querySelectorAll('.animate');
+window.addEventListener('scroll',()=>{
+els.forEach(el=>{
+if(el.getBoundingClientRect().top<window.innerHeight-100){
+el.classList.add('show');
+}
+});
+});
+</script>
+
+<script>
+function toggleChat(){
+  const body=document.getElementById("chatBody");
+  const footer=document.querySelector(".chat-footer");
+
+  if(body.style.display==="block"){
+    body.style.display="none";
+    footer.style.display="none";
+  }else{
+    body.style.display="block";
+    footer.style.display="flex";
+  }
+}
+
+function sendMessage(){
+  const input=document.getElementById("chatInput");
+  const message=input.value.trim();
+  if(message==="") return;
+
+  const chatBody=document.getElementById("chatBody");
+
+  const userMsg=document.createElement("div");
+  userMsg.className="chat-message user";
+  userMsg.textContent=message;
+  chatBody.appendChild(userMsg);
+
+  input.value="";
+  chatBody.scrollTop=chatBody.scrollHeight;
+
+  setTimeout(()=>{
+    const botMsg=document.createElement("div");
+    botMsg.className="chat-message bot";
+    botMsg.textContent="Thank you for your message! Our team will contact you soon.";
+    chatBody.appendChild(botMsg);
+    chatBody.scrollTop=chatBody.scrollHeight;
+  },1000);
+}
+</script>
+
+
+<!-- WHATSAPP FLOAT BUTTON -->
+<a href="https://wa.me/919611346789" class="whatsapp-float" target="_blank">
+<i class="fa-brands fa-whatsapp"></i> WhatsApp
+</a>
+<!-- FOOTER -->
+<footer>
+  © 2025 Shiva Enterprises. All Rights Reserved.
+</footer>
+
+</body>
+</html>

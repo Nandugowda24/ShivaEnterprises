@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Shiva Enterprises | Smart Technology Solutions</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- FONT AWESOME -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<!-- GOOGLE FONT -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:#020617;color:#fff}
+
+/* HEADER */
+header{
+background:rgba(0,0,0,.65);
+backdrop-filter:blur(10px);
+padding:8px 30px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+width:100%;
+position:relative;
+z-index:10000;
+}
+
+/* LOGO */
+.logo{display:flex;align-items:center;gap:10px}
+.logo img{height:30px;width:auto}
+.logo-text{font-size:20px;font-weight:700;color:#ffffff;letter-spacing:0.5px}
+
+nav ul{list-style:none;display:flex;gap:10px}
+nav a{color:#fff;text-decoration:none;font-size:15px;font-weight:500}
+.menu-toggle{display:none;font-size:22px;cursor:pointer}
+
+/* DROPDOWN */
+nav ul li{
+position:relative;
+}
+
+.dropdown i{
+font-size:12px;
+margin-left:6px;
+}
+
+/* FIRST SUBMENU */
+.submenu{
+position:absolute;
+top:100%;
+left:0;
+background:#020617;
+min-width:220px;
+list-style:none;
+padding:10px 0;
+display:none;
+border-radius:6px;
+z-index:10001;       /* IMPORTANT */
+}
+
+.submenu li a{
+display:block;
+padding:10px 20px;
+font-size:14px;
+}
+
+/* SHOW FIRST DROPDOWN */
+.dropdown:hover > .submenu{
+display:block;
+}
+
+/* SECOND LEVEL */
+.sub-dropdown{
+position:relative;
+}
+
+.submenu-right{
+position:absolute;
+top:0;
+left:100%;
+background:#020617;
+min-width:220px;
+list-style:none;
+padding:10px 0;
+display:none;
+border-radius:6px;
+z-index:10002;     
+}
+
+/* SHOW SECOND DROPDOWN */
+.sub-dropdown:hover > .submenu-right{
+display:block;
+}
+
+.submenu a:hover{
+background:#1e293b;
+}
+
+
+/* HERO VIDEO */
+.hero{
+margin-top:0px;
+height:90vh;
+position:relative;
+display:flex;
+align-items:center;
+padding:0 50px;
+}
+.hero video{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+object-fit:cover;
+z-index:-2;
+}
+.hero::after{
+content:"";
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(2,6,23,0.75);
+z-index:-1;
+}
+.hero h1{font-size:54px;font-weight:900;line-height:1.2}
+.hero p{font-size:18px;color:#cbd5e1;max-width:600px;margin-top:20px}
+.btn-demo{
+display:inline-block;
+margin-top:30px;
+background:#0d6efd;
+padding:14px 30px;
+border-radius:8px;
+color:#fff;
+font-weight:600;
+text-decoration:none;
+}
+.discover{
+display:block;
+margin-top:30px;
+font-size:16px;
+color:#22c55e;
+font-weight:600;
+text-decoration:none;
+}
+
+/* ANIMATION */
+.animate{opacity:0;transform:translateY(40px);transition:.8s}
+.animate.show{opacity:1;transform:none}
+
+/* TRUSTED GLOBAL SECTION */
+.global-section{
+background:linear-gradient(to right,#001933,#002b5c);
+color:#fff;
+padding:100px 80px;
+margin-top:80px;
+text-align:center;
+position:relative;
+overflow:hidden;
+font-family:Arial, sans-serif;
+}
+.global-section h2{
+font-size:38px;
+font-weight:800;
+margin-bottom:20px;
+letter-spacing:1px;
+}
+.global-section p{
+font-size:18px;
+opacity:0.85;
+margin-bottom:60px;
+}
+.stats-container{
+display:flex;
+justify-content:space-around;
+flex-wrap:wrap;
+gap:40px;
+}
+.stat-box{text-align:center;min-width:200px}
+.stat-number{font-size:50px;font-weight:800;margin-bottom:10px}
+.stat-line{width:60px;height:2px;background:#00bcd4;margin:10px auto 15px}
+.stat-label{font-size:18px;opacity:0.9}
+
+@media(max-width:768px){
+.global-section{padding:60px 20px}
+.global-section h2{font-size:26px}
+.stat-number{font-size:38px}
+}
+
+/* LOGO CAROUSEL */
+.logo-carousel{
+padding:60px 0;
+background:#ffffff;
+overflow:hidden;
+text-align:center;
+}
+.logo-carousel h2{
+font-size:2rem;
+font-weight:700;
+color:#0a66c2;
+margin-bottom:40px;
+}
+.logo-slider{overflow:hidden;white-space:nowrap}
+.slide-track{
+display:inline-flex;
+animation:scroll 50s linear infinite;
+gap:40px;
+}
+.slide{
+width:200px;
+height:120px;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+.slide img{
+width:100%;
+height:100%;
+object-fit:contain;
+opacity:1;
+filter:none;
+}
+@keyframes scroll{
+0%{transform:translateX(0)}
+100%{transform:translateX(-50%)}
+}
+
+/* =========================
+   FOOTER SECTION
+========================= */
+
+footer{
+  position:relative;
+  width:100%;
+  overflow:hidden;
+  color:#fff;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* ===== Video Background ===== */
+
+.footer-video{
+  position:relative;
+  width:100%;
+  min-height:420px;
+}
+
+.footer-bg-video{
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  z-index:0;
+}
+
+.footer-overlay{
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.75);
+  z-index:1;
+}
+
+/* ===== Footer Content ===== */
+
+.footer-content{
+  position:relative;
+  z-index:2;
+  padding:60px 8%;
+}
+
+.footer-grid{
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap:40px;
+}
+
+/* ===== Headings ===== */
+
+.footer-grid h4{
+  font-size:20px;
+  margin-bottom:18px;
+  position:relative;
+}
+
+.footer-grid h4::after{
+  content:"";
+  display:block;
+  width:40px;
+  height:3px;
+  background:#ff4d4d;
+  margin-top:6px;
+  border-radius:2px;
+}
+
+/* ===== Paragraph ===== */
+
+.footer-grid p{
+  font-size:15px;
+  line-height:1.6;
+  color:#ddd;
+}
+
+/* ===== Links ===== */
+
+.footer-grid a{
+  display:block;
+  text-decoration:none;
+  color:#ddd;
+  font-size:15px;
+  margin-bottom:10px;
+  transition:0.3s ease;
+}
+
+.footer-grid a:hover{
+  color:#ff4d4d;
+  transform:translateX(5px);
+}
+
+/* ===== BNI Badge Section ===== */
+
+.footer-bni{
+  margin-top:18px;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+}
+
+.footer-bni img{
+  width:120px;
+  height:auto;
+  transition:0.3s ease;
+  filter:drop-shadow(0 0 6px rgba(255,0,0,0.5));
+}
+
+.footer-bni img:hover{
+  transform:scale(1.08);
+  filter:drop-shadow(0 0 12px rgba(255,0,0,0.9));
+}
+
+.footer-bni span{
+  margin-top:6px;
+  font-size:14px;
+  font-weight:600;
+  color:#ff4d4d;
+  letter-spacing:0.5px;
+}
+
+/* ===== Copyright ===== */
+
+.copy{
+  margin-top:40px;
+  padding-top:20px;
+  border-top:1px solid rgba(255,255,255,0.2);
+  font-size:14px;
+  color:#ccc;
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media(max-width:768px){
+
+  .footer-content{
+    padding:50px 6%;
+  }
+
+  .footer-grid{
+    gap:30px;
+  }
+
+  .footer-bni{
+    align-items:center;
+    text-align:center;
+  }
+
+  .footer-grid{
+    text-align:center;
+  }
+
+  .footer-grid h4::after{
+    margin-left:auto;
+    margin-right:auto;
+  }
+
+}
+
+/* LIVE CHAT */
+.chat-widget{
+position:fixed;
+bottom:90px;
+right:20px;
+width:300px;
+background:#0f172a;
+border-radius:10px;
+box-shadow:0 10px 30px rgba(0,0,0,0.4);
+overflow:hidden;
+z-index:3000;
+font-family:'Inter',sans-serif;
+}
+
+.chat-header{
+background:#0d6efd;
+padding:12px;
+font-weight:600;
+cursor:pointer;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.chat-body{
+height:250px;
+overflow-y:auto;
+padding:15px;
+display:none;
+flex-direction:column;
+gap:10px;
+}
+
+.chat-message{
+padding:10px 12px;
+border-radius:8px;
+font-size:14px;
+max-width:80%;
+}
+
+.bot{
+background:#1e293b;
+align-self:flex-start;
+}
+
+.user{
+background:#0d6efd;
+align-self:flex-end;
+}
+
+.chat-footer{
+display:none;
+padding:10px;
+background:#0b1220;
+display:flex;
+gap:5px;
+}
+
+.chat-footer input{
+flex:1;
+padding:8px;
+border:none;
+border-radius:6px;
+outline:none;
+}
+
+.chat-footer button{
+background:#0d6efd;
+border:none;
+color:#fff;
+padding:8px 12px;
+border-radius:6px;
+cursor:pointer;
+}
+
+/* WHATSAPP FLOAT */
+.whatsapp-float{
+position:fixed;
+bottom:20px;
+right:20px;
+background:#25D366;
+color:#fff;
+border-radius:50px;
+padding:14px 18px;
+display:flex;
+align-items:center;
+gap:10px;
+font-weight:600;
+font-size:15px;
+box-shadow:0 10px 25px rgba(0,0,0,0.3);
+z-index:2000;
+text-decoration:none;
+transition:0.3s;
+}
+.whatsapp-float i{font-size:24px}
+.whatsapp-float:hover{
+transform:translateY(-4px);
+box-shadow:0 14px 35px rgba(0,0,0,0.4);
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+<div class="logo">
+<img src="images/Logo.png" alt="Shiva Enterprises Logo">
+<span class="logo-text">Shiva Enterprises</span>
+</div>
+
+<nav>
+<ul id="menu">
+<li><a href="index.html">Home</a></li>
+<li class="dropdown">
+<a href="index.html">Product & Solutions <i class="fa fa-chevron-down"></i></a>
+<ul class="submenu">
+<li class="sub-dropdown">
+<a href="#">Services <i class="fa fa-chevron-right"></i></a>
+<ul class="submenu-right">
+<li><a href="cctv.html">CCTV Surveillance</a></li>
+<li><a href="gpsfleet.html">GPS Fleet Management</a></li>
+<li><a href="taxiservice.html">Taxi Service</a></li>
+<li><a href="biometri.html">Biometric Attendance</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="about.html">About Us</a></li>
+<li><a href="contact.html">Contact</a></li>
+</ul>
+</nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+<video autoplay muted loop playsinline>
+<source src="videos/bg.mp4" type="video/mp4">
+</video>
+
+<div class="animate">
+<h1>WE’RE HERE TO ELEVATE<br>YOUR PROFITABILITY</h1>
+<p>
+Make smarter business decisions with advanced telematics, GPS fleet management & biometric solutions.
+</p>
+<a href="http://gps.revolttrack.com/jsp/revolt_login.jsp" target="_blank" class="btn-demo">Get a Demo</a>
+<a href="about.html" class="discover">
+Discover <i class="fa fa-arrow-down"></i>
+</a>
+</div>
+</section>
+
+<section class="global-section">
+<h2>TRUSTED TECHNOLOGY EMPOWERING BUSINESSES GLOBALLY</h2>
+<p>
+With an expanding network of partners and a presence in multiple states, our technology is built to support businesses.
+</p>
+
+<div class="stats-container">
+<div class="stat-box">
+<div class="stat-number">10+</div>
+<div class="stat-line"></div>
+<div class="stat-label">Years in Software Industry</div>
+</div>
+
+<div class="stat-box">
+<div class="stat-number">20+</div>
+<div class="stat-line"></div>
+<div class="stat-label">States</div>
+</div>
+
+<div class="stat-box">
+<div class="stat-number">10+</div>
+<div class="stat-line"></div>
+<div class="stat-label">Products</div>
+</div>
+
+<div class="stat-box">
+<div class="stat-number">100+</div>
+<div class="stat-line"></div>
+<div class="stat-label">Employees</div>
+</div>
+</div>
+</section>
+
+<!-- LOGO CAROUSEL -->
+<section class="logo-carousel">
+<h2>Our Trusted Partners</h2>
+<div class="logo-slider">
+<div class="slide-track">
+
+        <div class="slide"><img src="images/arunchetana.jpg"></div>
+        <div class="slide"><img src="images/baldwinschool.png"></div>
+        <div class="slide"><img src="images/carmelschool.jpg"></div>
+        <div class="slide"><img src="images/jit.jpeg"></div>
+        <div class="slide"><img src="images/lawrence school.png"></div>
+        <div class="slide"><img src="images/rishischool.jpeg"></div>
+        <div class="slide"><img src="images/shrivijayaschool.png"></div>
+        <div class="slide"><img src="images/vagdevivilas.png"></div>
+        <div class="slide"><img src="images/sprinklerschool.png"></div>
+        <div class="slide"><img src="images/stfrancis.jpg"></div>
+        <div class="slide"><img src="images/snschool.jpg"></div>
+        <div class="slide"><img src="images/dmcscshool.jpg"></div>
+        <div class="slide"><img src="images/kstdc.jpg"></div>
+        <div class="slide"><img src="images/RR medical clg.jpeg"></div>
+        <div class="slide"><img src="images/seshadripuram.png"></div>
+        <div class="slide"><img src="images/shantha.jpeg"></div>
+        <div class="slide"><img src="images/silicon city.jpeg"></div>
+        <div class="slide"><img src="images/raichur.jpeg"></div>
+        <div class="slide"><img src="images/ballari.jpg"></div>
+        <div class="slide"><img src="images/BGS.png"></div>
+        <div class="slide"><img src="images/capitol.jpeg"></div>
+        <div class="slide"><img src="images/jss.png"></div>
+        <div class="slide"><img src="images/auden.png"></div>
+        <div class="slide"><img src="images/basilwood.jpeg"></div>
+        <div class="slide"><img src="images/seshadripuram.png"></div>
+        <div class="slide"><img src="images/sstips.png"></div>
+        <div class="slide"><img src="images/taranath medical clg.png"></div>
+        <div class="slide"><img src="images/vijaypur.png"></div>   
+
+
+        <!--Duplicate logos for seamless scrolling---->
+        <div class="slide"><img src="images/arunchetana.jpg"></div>
+        <div class="slide"><img src="images/baldwinschool.png"></div>
+        <div class="slide"><img src="images/carmelschool.jpg"></div>
+        <div class="slide"><img src="images/jit.jpeg"></div>
+        <div class="slide"><img src="images/lawrence school.png"></div>
+        <div class="slide"><img src="images/rishischool.jpeg"></div>
+        <div class="slide"><img src="images/shrivijayaschool.png"></div>
+        <div class="slide"><img src="images/vagdevivilas.png"></div>
+        <div class="slide"><img src="images/sprinklerschool.png"></div>
+        <div class="slide"><img src="images/stfrancis.jpg"></div>
+        <div class="slide"><img src="images/snschool.jpg"></div>
+        <div class="slide"><img src="images/dmcscshool.jpg"></div>
+        <div class="slide"><img src="images/kstdc.jpg"></div>
+        <div class="slide"><img src="images/RR medical clg.jpeg"></div>
+        <div class="slide"><img src="images/seshadripuram.png"></div>
+        <div class="slide"><img src="images/shantha.jpeg"></div>
+        <div class="slide"><img src="images/silicon city.jpeg"></div>
+        <div class="slide"><img src="images/raichur.jpeg"></div>
+        <div class="slide"><img src="images/ballari.jpg"></div>
+        <div class="slide"><img src="images/BGS.png"></div>
+        <div class="slide"><img src="images/capitol.jpeg"></div>
+        <div class="slide"><img src="images/jss.png"></div>
+        <div class="slide"><img src="images/auden.png"></div>
+        <div class="slide"><img src="images/basilwood.jpeg"></div>
+        <div class="slide"><img src="images/seshadripuram.png"></div>
+        <div class="slide"><img src="images/sstips.png"></div>
+        <div class="slide"><img src="images/taranath medical clg.png"></div>
+        <div class="slide"><img src="images/vijaypur.png"></div>   
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<div class="footer-video">
+  <video autoplay muted loop playsinline class="footer-bg-video">
+    <source src="videos/footer.mp4" type="video/mp4">
+  </video>
+
+  <div class="footer-overlay"></div>
+
+  <div class="footer-content">
+    <div class="footer-grid">
+
+      <!-- COLUMN 1 -->
+      <div>
+        <h4>Shiva Enterprises</h4>
+        <p>Smart GPS, CCTV & Biometric solutions for modern businesses.</p>
+
+        <!-- BNI Badge -->
+        <div class="footer-bni">
+          <a href="https://www.bni.com/" target="_blank">
+            <img src="images/BNI.png" alt="Proud BNI Member">
+          </a>
+          <span>Proud BNI Member</span>
+        </div>
+      </div>
+
+      <!-- COLUMN 2 -->
+      <div>
+        <h4>Quick Links</h4>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </div>
+
+      <!-- COLUMN 3 -->
+      <div>
+        <h4>Services</h4>
+        <a href="cctv.html">CCTV Installation</a>
+        <a href="gpsfleet.html">GPS Fleet Management</a>
+        <a href="taxiservice.html">Taxi Service</a>
+        <a href="biometric.html">Biometric Attendance</a>
+      </div>
+
+      <!-- COLUMN 4 -->
+      <div>
+        <h4>Contact</h4>
+        <p>📞 +91 96113 46789</p>
+        <p>📍 Bangalore, Karnataka, India</p>
+      </div>
+
+    </div>
+
+    <center>
+      <div class="copy">© 2025 Shiva Enterprises. All Rights Reserved.</div>
+    </center>
+
+  </div>
+</div>
+</footer>
+<!-- LIVE CHAT BOX -->
+<div class="chat-widget">
+  <div class="chat-header" onclick="toggleChat()">
+    <i class="fa fa-comments"></i> Live Chat
+    <span class="chat-close">−</span>
+  </div>
+
+  <div class="chat-body" id="chatBody">
+    <div class="chat-message bot">
+      Hello 👋 Welcome to Shiva Enterprises!  
+      How can we help you?
+    </div>
+  </div>
+
+  <div class="chat-footer">
+    <input type="text" id="chatInput" placeholder="Type your message...">
+    <button onclick="sendMessage()">Send</button>
+  </div>
+</div>
+
+
+<script>
+function toggleMenu(){
+document.getElementById("menu").classList.toggle("show");
+}
+
+const els=document.querySelectorAll('.animate');
+window.addEventListener('scroll',()=>{
+els.forEach(el=>{
+if(el.getBoundingClientRect().top<window.innerHeight-100){
+el.classList.add('show');
+}
+});
+});
+</script>
+
+<script>
+function toggleChat(){
+  const body=document.getElementById("chatBody");
+  const footer=document.querySelector(".chat-footer");
+
+  if(body.style.display==="block"){
+    body.style.display="none";
+    footer.style.display="none";
+  }else{
+    body.style.display="block";
+    footer.style.display="flex";
+  }
+}
+
+function sendMessage(){
+  const input=document.getElementById("chatInput");
+  const message=input.value.trim();
+  if(message==="") return;
+
+  const chatBody=document.getElementById("chatBody");
+
+  const userMsg=document.createElement("div");
+  userMsg.className="chat-message user";
+  userMsg.textContent=message;
+  chatBody.appendChild(userMsg);
+
+  input.value="";
+  chatBody.scrollTop=chatBody.scrollHeight;
+
+  setTimeout(()=>{
+    const botMsg=document.createElement("div");
+    botMsg.className="chat-message bot";
+    botMsg.textContent="Thank you for your message! Our team will contact you soon.";
+    chatBody.appendChild(botMsg);
+    chatBody.scrollTop=chatBody.scrollHeight;
+  },1000);
+}
+</script>
+
+
+<!-- WHATSAPP FLOAT BUTTON -->
+<a href="https://wa.me/919611346789" class="whatsapp-float" target="_blank">
+<i class="fa-brands fa-whatsapp"></i> WhatsApp
+</a>
+
+</body>
+</html>
